@@ -1,0 +1,32 @@
+﻿# ============ Original R2-Gaussian dependencies ============
+matplotlib==3.7.5
+numpy==1.24.4
+open3d==0.18.0
+opencv_python==4.10.0.84
+opencv_python_headless==4.11.0.86
+plyfile==1.0.3
+pyhocon==0.3.61
+PyMCubes==0.1.4
+pymeshlab==2022.2
+scipy==1.10.1
+setuptools==72.1.0
+SimpleITK==2.4.0
+scikit-image==0.21.0
+tensorboardX==2.6.2.2
+tqdm==4.66.5
+pydicom
+pyvista
+Cython==0.29.36
+
+# ============ Additional dependencies for distillation ============
+# 注意：本项目实际使用 torch 2.8.0+cu128（见 environment.yml），
+# 以下为 CUDA 11.8 旧版本，仅供 CUDA 11.x 机器参考。
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+pillow==11.3.0
+PyYAML==6.0.3
+
+# Note: The following packages require local compilation/installation:
+# - simple_knn: cd r2_gaussian/submodules/simple-knn && pip install .
+# - xray_gaussian_rasterization_voxelization: cd r2_gaussian/submodules/xray-gaussian-rasterization-voxelization && pip install .
+# - pytigre: cd TIGRE-2.3/Python && pip install .

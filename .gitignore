@@ -1,0 +1,24 @@
+# 缓存
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 数据 / 模型 / 输出
+*.npy
+*.npz
+*.nii
+*.nii.gz
+*.pth
+*.pt
+*.ckpt
+*.jpg
+*.png
+*.pdf
+*.tiff
+models/
+output/
+data/
+raw_data/
+
+# 保留例外（患者划分，几 KB）
+!split.json

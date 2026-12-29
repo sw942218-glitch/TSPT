@@ -1,0 +1,33 @@
+# Spine CT Reconstruction Configuration
+# TotalSegmentator -> R2-Gaussian format
+# Bone window: high contrast, sharp edges - ideal for KD
+
+source: "d:/CT/data"
+output_dir: "d:/CT/PKD/spine_ct_recon/data"
+case_prefix: "s"
+
+volume:
+  target_shape: [256, 256, 256]
+  hu_window: [-500, 1500]          # bone window
+  rescale: true
+
+scanner:
+  mode: "cone"
+  angles: 360
+  n_train: 50
+  n_test: 100
+  DSD: 7.0
+  DSO: 5.0
+  nDetector: [512, 512]
+  sDetector: [4.0, 4.0]
+  nVoxel: [256, 256, 256]
+  sVoxel: [2.0, 2.0, 2.0]
+  offOrigin: [0, 0, 0]
+  offDetector: [0, 0]
+  accuracy: 0.5
+  filter: null
+  startAngle: 0.0
+
+init:
+  n_points: 50000
+  method: "fdk"

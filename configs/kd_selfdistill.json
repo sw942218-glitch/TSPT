@@ -1,0 +1,7 @@
+{
+    "max_distill_weight": 0.3,
+    "total_iterations": 30000,
+    "schedule": "cosine",
+    "warmup_ratio": 0.1,
+    "static_volume_path": "E:/CT/PKD/spine_ct_recon/data/s0004_L1_25v/teacher_vol.npy"
+}

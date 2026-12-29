@@ -1,0 +1,7 @@
+{
+    "cnn_target_depth": 128,
+    "max_distill_weight": 0.3,
+    "total_iterations": 30000,
+    "schedule": "cosine",
+    "warmup_ratio": 0.1
+}
