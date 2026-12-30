@@ -11,7 +11,7 @@ P0-7 定性图：多平面切片 + |误差| 图 + 皮质骨/椎管放大（兑�
 方法映射（对照表 tab:ablation-matrix 与评审 P0-7 六方法清单）：
     fdk       FDK 25 视角解析重建（fbp_25v.npy）
     baseline  3DGS，GT 源 × 25 视角（25v）
-    clean25   3DGS，教师源 × 25 视角（25v_pkd_25，即 25-clean）
+    clean25   3DGS，教师源 × 25 视角（25v_pkd_25，即 25-denoised）
     tspT      3DGS，教师源 × 360 视角（25v_pkd，即 TSPT）
     gt360     3DGS，GT 源 × 360 视角（25v_gt360，即 360-GT）
     teacher   2.5D U-Net 去噪体积（teacher_vol.npy）
@@ -32,9 +32,9 @@ DATA_BASE = os.path.join(PROJ_ROOT, "spine_ct_recon", "data")
 FIG_DIR = os.path.join(OUTPUT_BASE, "figs")
 
 METHODS = ["gt", "fdk", "baseline", "clean25", "tspT", "gt360", "teacher"]
-LABELS = ["GT", "FDK", "baseline", "25-clean", "TSPT", "360-GT", "teacher"]
+LABELS = ["GT", "FDK", "baseline", "25-denoised", "TSPT", "360-GT", "teacher"]
 ERR_METHODS = ["fdk", "baseline", "clean25", "tspT", "gt360", "teacher"]
-ERR_LABELS = ["FDK", "baseline", "25-clean", "TSPT", "360-GT", "teacher"]
+ERR_LABELS = ["FDK", "baseline", "25-denoised", "TSPT", "360-GT", "teacher"]
 ORIENT = ["axial", "coronal", "sagittal"]
 
 
