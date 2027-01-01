@@ -8,7 +8,7 @@
 
 核心发现：
 - 视角密度是增益的直接来源，去噪源是"使能条件"而非"主导贡献"（去噪源在 25/360 视角都比 GT 源低 0.41 / 1.60 dB）；
-- 投影监督下 R²-Gaussian 存在一个**实用平台（practical plateau）**，360-GT oracle 仍比体素教师低 2.83 dB，且加倍训练（n=2）只改变 0.22–0.25 dB。
+- 投影监督下 R²-Gaussian 存在一个**实用平台（practical plateau）**，360-GT oracle 仍比体素教师低 2.83 dB，且加倍训练只提高 3D PSNR 0.22 dB（n=20；单椎体 +0.21 dB）。
 
 ## 环境依赖
 
@@ -51,6 +51,10 @@
 8. **评估**：`scripts/collect_results.py`、`scripts/make_foreground_metrics.py`、`scripts/make_ablation_stats.py`
 
 > 详细步骤见 `TPST/论文文档/安装运行流程.md` 与 `TPST/论文文档/实验步骤汇总.md`（如已一并上传）。
+
+## 教师代码说明
+
+论文使用的教师是 **`scripts/train_teacher.py`**（2.5D U-Net：输入 3 个相邻轴向切片、预测中心切片）。`kd3d_r2gaussian/` 下的 `cnn_pretrain.py` 与 `train_with_distillation.py` 是**早期探索的 3D 投影→体积 CNN（已废弃，未用于论文）**，复现时请勿将二者当作教师。
 
 ## 外部依赖（submodules）
 
