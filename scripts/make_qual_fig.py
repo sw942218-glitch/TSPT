@@ -18,6 +18,7 @@ P0-7 定性图：多平面切片 + |误差| 图 + 皮质骨/椎管放大（兑�
     gt        真值体积（vol_gt.npy，仅作切片参照）
 """
 import os
+import json
 import argparse
 import numpy as np
 import matplotlib
@@ -92,6 +93,26 @@ def find_vol_pred(case, mode):
     return None
 
 
+def paper_psnr(case, method):
+    """Use the paper's PSNR (final_results.json / p0_ablation.json) so that the
+    in-figure numbers match the caption and tables exactly."""
+    fr = json.load(open(os.path.join(OUTPUT_BASE, "final_results.json"), encoding="utf-8"))["per_case"]
+    p0 = json.load(open(os.path.join(OUTPUT_BASE, "p0_ablation.json"), encoding="utf-8"))["results"]
+    if method == "fdk":
+        return fr[case]["fdk"]
+    if method == "baseline":
+        return fr[case]["baseline"]
+    if method == "clean25":
+        return p0[case + "_25v_pkd_25"]["psnr"]
+    if method == "tspT":
+        return fr[case]["pkd"]
+    if method == "gt360":
+        return p0[case + "_25v_gt360"]["psnr"]
+    if method == "teacher":
+        return fr[case]["teacher"]
+    return None
+
+
 def load_method(case, method):
     gt_path = os.path.join(DATA_BASE, case, "vol_gt.npy")
     gt = np.load(gt_path)
@@ -113,7 +134,7 @@ def load_method(case, method):
         raise ValueError(method)
     if p is None or not os.path.exists(p):
         return None, None
-    return np.load(p), psnr(np.load(p), gt)
+    return np.load(p), paper_psnr(case, method)
 
 
 def slice_of(vol, orient, zc, yc, xc):
